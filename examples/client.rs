@@ -1,6 +1,9 @@
 use futures_util::{SinkExt, StreamExt};
-use h2_ws_client::{H2WsConnection, H2WebSocketStream};
-use tokio::{io::{AsyncBufReadExt, BufReader}, spawn};
+use h2_ws_client::{H2WebSocketStream, H2WsConnection};
+use tokio::{
+    io::{AsyncBufReadExt, BufReader},
+    spawn,
+};
 use tokio_tungstenite::tungstenite::Message;
 
 #[tokio::main]

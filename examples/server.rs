@@ -1,8 +1,8 @@
 use axum::{
+    Router,
     extract::ws::{Message, WebSocket, WebSocketUpgrade},
     response::Response,
     routing::any,
-    Router,
 };
 use tokio::net::TcpListener;
 

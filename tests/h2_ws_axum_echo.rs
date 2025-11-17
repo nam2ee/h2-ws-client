@@ -1,10 +1,10 @@
 use std::net::SocketAddr;
 
 use axum::{
+    Router,
     extract::ws::{Message, WebSocket, WebSocketUpgrade},
     response::Response,
     routing::any,
-    Router,
 };
 use futures_util::{SinkExt, StreamExt};
 use h2_ws_client::{H2WebSocketStream, H2WsConnection};
@@ -77,9 +77,7 @@ async fn http2_websocket_echo_roundtrip() -> Result<(), Box<dyn std::error::Erro
     let mut conn = H2WsConnection::connect_tcp(&addr_str).await?;
 
     // Open a WebSocket on /echo. We don't care about subprotocol here.
-    let mut ws: H2WebSocketStream = conn
-        .connect_websocket("/echo", "localhost", None)
-        .await?;
+    let mut ws: H2WebSocketStream = conn.connect_websocket("/echo", "localhost", None).await?;
 
     // Send a text message.
     let msg = tungstenite::Message::Text("hello test".into());

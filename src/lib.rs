@@ -8,17 +8,14 @@
 use std::fmt;
 
 use bytes::Bytes;
-use http::{header, Method, Request};
+use http::{Method, Request, header};
 use http_body_util::Empty;
 use hyper::client::conn::http2;
 use hyper::ext::Protocol;
 use hyper_util::rt::{TokioExecutor, TokioIo};
 use thiserror::Error;
 use tokio::net::TcpStream;
-use tokio_tungstenite::{
-    tungstenite::protocol::Role,
-    WebSocketStream,
-};
+use tokio_tungstenite::{WebSocketStream, tungstenite::protocol::Role};
 use tracing::error;
 
 /// Body type used for HTTP/2 CONNECT requests.
@@ -67,7 +64,6 @@ impl fmt::Debug for H2WsConnection {
         f.debug_struct("H2WsConnection").finish()
     }
 }
-
 
 impl H2WsConnection {
     /// Establish a new HTTP/2 client connection over plain TCP (h2c).
@@ -150,7 +146,9 @@ impl H2WsConnection {
             builder = builder.header("sec-websocket-protocol", proto);
         }
 
-        let req: Request<Body> = builder.body(Empty::new()).expect("request builder never fails");
+        let req: Request<Body> = builder
+            .body(Empty::new())
+            .expect("request builder never fails");
 
         // Send the request on a new HTTP/2 stream.
         let mut response = self.send_request.send_request(req).await?;
@@ -188,7 +186,6 @@ impl H2WsConnection {
         Ok(ws)
     }
 }
-
 
 #[cfg(test)]
 mod tests {
