@@ -45,6 +45,10 @@ RFC 8441 defines how to bootstrap WebSockets over **HTTP/2** using an
 3. Over that byte stream, both sides speak **normal WebSocket frames**
    as defined in [RFC 6455](https://datatracker.ietf.org/doc/html/rfc6455)
    (text, binary, ping/pong, close, masking, etc.).
+   
+diagram description of (3)
+<img width="767" height="581" alt="image" src="https://github.com/user-attachments/assets/6f2b924a-b613-4706-a952-36a7d9bdba94" />
+
 
 So conceptually:
 
